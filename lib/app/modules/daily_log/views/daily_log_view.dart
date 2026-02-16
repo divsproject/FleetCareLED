@@ -1,3 +1,5 @@
+import 'package:fleetcare_eld/app/modules/adverse_driving/views/adverse_driving_view.dart';
+import 'package:fleetcare_eld/app/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,13 +22,15 @@ class DailyLogView extends StatelessWidget {
           backgroundColor: AppColors.scaffoldBackground,
           appBar: CustomAppBar(
             title: "Daily Log",
-            actions: [
-              Padding(
-                padding: EdgeInsets.only(right: 12.w),
-                child:
-                    Icon(Icons.edit_note, size: 24.spMin, color: Colors.white),
-              )
-            ],
+           actions: [
+  IconButton(
+    icon: Icon(Icons.edit_note, color: Colors.white, size: 20.spMin),
+    onPressed: () {
+      Get.toNamed(AppRoutes.EDIT_LOG);
+    },
+  ),
+],
+
           ),
           body: SingleChildScrollView(
             padding: EdgeInsets.only(
@@ -154,8 +158,9 @@ class DailyLogView extends StatelessWidget {
 
                 // 🛡️ Exemptions
                 _buildSectionCard("Exemptions", [
-                  _buildNavItem("Adverse Driving (USA)"),
-                ]),
+                  _buildNavItem("Adverse Driving (USA)",
+                  onTap: () => Get.toNamed(AppRoutes.ADVERSE_DRIVING),
+            )]),
                 SizedBox(height: 16.h),
 
                 // ➕ More Section
@@ -239,7 +244,7 @@ class DailyLogView extends StatelessWidget {
 
   Widget _buildNavItem(String title, {VoidCallback? onTap}) {
     return InkWell(
-      onTap: onTap ?? () {},
+      onTap: onTap,
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 12.h),
         child: Row(
