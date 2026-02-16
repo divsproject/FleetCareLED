@@ -1,3 +1,4 @@
+import 'package:fleetcare_eld/app/core/values/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/logbook_controller.dart';
@@ -11,10 +12,25 @@ class LogbookView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
-      appBar: AppBar(
-        title: Text("Logbook"),
-        backgroundColor: Colors.blue,
-      ),
+            appBar: AppBar(
+            backgroundColor: AppColors.primary, // ya Colors.blue
+            elevation: 0,  
+            centerTitle: true, // 🔥 YE IMPORTANT HAI
+            automaticallyImplyLeading: true, // 🔥 VERY IMPORTANT
+ // 🔥 VERY IMPORTANT
+  leading: IconButton(
+    icon: Icon(Icons.arrow_back, color: Colors.white),
+    onPressed: () => Get.back(),
+     // Back button functionality using Getx
+  ),
+  title: Text(
+    "LogBook",
+    style: TextStyle(
+      color: Colors.white,
+      fontWeight: FontWeight.w600,
+    ),
+  ),
+),
       body: SingleChildScrollView(
         child: Column(
           children: [

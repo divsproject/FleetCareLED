@@ -1,3 +1,5 @@
+import 'package:fleetcare_eld/app/modules/adverse_driving/bindings/adverse_driving_binding.dart';
+import 'package:fleetcare_eld/app/modules/adverse_driving/views/adverse_driving_view.dart';
 import 'package:fleetcare_eld/app/modules/dashboard/bindings/dashboard_binding.dart';
 import 'package:fleetcare_eld/app/modules/dashboard/views/dashboard_view.dart';
 import 'package:fleetcare_eld/app/modules/driver_switching/bindings/driver_switching_binding.dart';
@@ -12,6 +14,8 @@ import 'package:fleetcare_eld/app/modules/dot_inspection/views/dot_inspection_de
 import 'package:fleetcare_eld/app/modules/dot_inspection/views/send_eld_data_view.dart';
 import 'package:fleetcare_eld/app/modules/dot_inspection/views/send_logs_view.dart';
 import 'package:fleetcare_eld/app/modules/dot_inspection/controllers/access_code_controller.dart';
+import 'package:fleetcare_eld/app/modules/edit_log/bindings/edit_log_binding.dart';
+import 'package:fleetcare_eld/app/modules/edit_log/views/edit_log_view.dart';
 import 'package:fleetcare_eld/app/modules/help/bindings/help_binding.dart';
 import 'package:fleetcare_eld/app/modules/help/views/help_view.dart';
 import 'package:fleetcare_eld/app/modules/logbook/bindings/logbook_binding.dart';
@@ -212,6 +216,16 @@ class AppPages {
       name: AppRoutes.LOGBOOK,
       page: () =>  LogbookView(),
       binding: LogbookBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.EDIT_LOG,
+      page: () => const EditLogView(),
+      binding: EditLogBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.ADVERSE_DRIVING,
+      page: () => AdverseDrivingView(),
+      binding: AdverseDrivingBinding(),
     ),
   ];
 }
